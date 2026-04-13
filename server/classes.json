@@ -1,63 +1,64 @@
 [
   {
-    "id": "tenca",
+    "id": "Tenca",
     "name": "Tenca",
     "type": "school",
     "classes": [
       {
-        "id": "tenca_classe4A",
-        "name": "Classe 4A",
-        "description": "Progetti della classe classe4A della scuola tenca",
-        "school": "tenca"
+        "id": "Tenca_3E",
+        "name": "3E",
+        "description": "Progetti della classe 3E della scuola Tenca",
+        "school": "Tenca"
       },
       {
-        "id": "tenca_classe3A",
-        "name": "Classe 3A",
-        "description": "Progetti della classe classe3A della scuola tenca",
-        "school": "tenca"
+        "id": "Tenca_3B",
+        "name": "3B",
+        "description": "Progetti della classe 3B della scuola Tenca",
+        "school": "Tenca"
       },
       {
-        "id": "tenca_classe3F",
-        "name": "Classe 3F",
-        "description": "Progetti della classe classe3F della scuola tenca",
-        "school": "tenca"
-      },
-      {
-        "id": "tenca_classe4E",
-        "name": "Classe 4E",
-        "description": "Progetti della classe classe4E della scuola tenca",
-        "school": "tenca"
-      },
-      {
-        "id": "tenca_classe3E",
-        "name": "Classe 3E",
-        "description": "Progetti della classe classe3E della scuola tenca",
-        "school": "tenca"
-      },
-      {
-        "id": "tenca_classe3B",
-        "name": "Classe 3B",
-        "description": "Progetti della classe classe3B della scuola tenca",
-        "school": "tenca"
+        "id": "Tenca_3F",
+        "name": "3F",
+        "description": "Progetti della classe 3F della scuola Tenca",
+        "school": "Tenca"
       }
     ]
   },
   {
-    "id": "lagrange",
+    "id": "Lagrange",
     "name": "Lagrange",
     "type": "school",
     "classes": [
       {
-        "id": "lagrange_classe3C",
-        "name": "Classe 3C",
-        "description": "Progetti della classe classe3C della scuola lagrange",
-        "school": "lagrange"
+        "id": "Lagrange_3B",
+        "name": "3B",
+        "description": "Progetti della classe 3B della scuola Lagrange",
+        "school": "Lagrange"
       },
       {
-        "id": "lagrange_classe3D",
-        "name": "Classe 3D",
-        "description": "Progetti della classe classe3D della scuola lagrange",
-        "school": "lagrange"
+        "id": "Lagrange_3A",
+        "name": "3A",
+        "description": "Progetti della classe 3A della scuola Lagrange",
+        "school": "Lagrange"
+      }
+    ]
+  },
+  {
+    "id": "Torricelli",
+    "name": "Torricelli",
+    "type": "school",
+    "classes": [
+      {
+        "id": "Torricelli_3AINFO",
+        "name": "3AINFO",
+        "description": "Progetti della classe 3AINFO della scuola Torricelli",
+        "school": "Torricelli"
+      },
+      {
+        "id": "Torricelli_3BLSA",
+        "name": "3BLSA",
+        "description": "Progetti della classe 3BLSA della scuola Torricelli",
+        "school": "Torricelli"
       }
     ]
   }

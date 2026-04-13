@@ -182,9 +182,16 @@ def hash_password(password):
     password_hash = hashlib.sha256((password + salt).encode()).hexdigest()
     return {'hash': password_hash, 'salt': salt}
 
+def get_bootstrap_admin_password():
+    """Restituisce la password bootstrap admin da env o ne genera una."""
+    env_password = os.environ.get('TWINE_ADMIN_PASSWORD')
+    if env_password:
+        return env_password, 'environment'
+    generated = ''.join(random.choices(string.ascii_letters + string.digits, k=12))
+    return generated, 'generated'
 
 def create_admin_user():
-    """Crea o aggiorna l'utente admin con la password specificata"""
+    """Crea l'utente admin bootstrap se non esiste."""
     # Carica gli utenti esistenti
     try:
         with open(USERS_FILE, 'r') as f:
@@ -194,9 +201,8 @@ def create_admin_user():
     
     # Verifica se l'admin esiste già
     if 'admin' not in users:
-        # Password fissa per l'admin: 1mkoNJI
-        admin_password = '1mkoNJI'
-        salt = 'XYZ123abcDEF456'  # Salt fisso per l'admin
+        admin_password, source = get_bootstrap_admin_password()
+        salt = ''.join(random.choices(string.ascii_letters + string.digits, k=16))
         password_hash = hashlib.sha256((admin_password + salt).encode()).hexdigest()
         
         users['admin'] = {
@@ -211,6 +217,11 @@ def create_admin_user():
             json.dump(users, f, indent=2)
         
         print("Utente admin creato con successo.")
+        print("Username: admin")
+        if source == 'environment':
+            print("Password admin bootstrap letta da TWINE_ADMIN_PASSWORD")
+        else:
+            print(f"Password admin bootstrap generata: {admin_password}")
 
 def verify_password(password, stored_hash, salt):
     """Verifica che la password corrisponda all'hash memorizzato"""
@@ -378,6 +389,133 @@ def select_random_projects(num=10):
     
     return selected
 
+def get_all_projects():
+    """Restituisce tutti i progetti in una lista piatta con scuola e classe."""
+    with open(PROJECTS_FILE, 'r') as f:
+        projects_data = json.load(f)
+
+    all_projects = []
+    for school_name, school_data in projects_data.items():
+        for class_name, class_projects in school_data.items():
+            for project in class_projects:
+                project_copy = dict(project)
+                project_copy['school'] = school_name
+                project_copy['class'] = class_name
+                all_projects.append(project_copy)
+
+    return all_projects
+
+def get_project_map():
+    """Indicizza i progetti per id."""
+    return {project['id']: project for project in get_all_projects()}
+
+def normalize_project_key(value):
+    """Normalizza stringhe usate per il matching dei progetti."""
+    if not value:
+        return ''
+    normalized = str(value).lower().replace('classe', '')
+    return re.sub(r'[^a-z0-9]+', '', normalized)
+
+def resolve_selected_project(item, all_projects, project_map):
+    """Riconcilia un progetto selezionato storico con i progetti correnti."""
+    if isinstance(item, str):
+        return project_map.get(item)
+
+    if not isinstance(item, dict):
+        return None
+
+    project_id = item.get('id')
+    if project_id in project_map:
+        return project_map[project_id]
+
+    item_name = normalize_project_key(item.get('name'))
+    item_file = normalize_project_key(os.path.basename(item.get('file', '')))
+    item_school = normalize_project_key(item.get('school'))
+    item_class = normalize_project_key(item.get('class'))
+
+    candidates = []
+    for project in all_projects:
+        project_name = normalize_project_key(project.get('name'))
+        project_file = normalize_project_key(os.path.basename(project.get('file', '')))
+        project_school = normalize_project_key(project.get('school'))
+        project_class = normalize_project_key(project.get('class'))
+
+        same_name = item_name and item_name == project_name
+        same_file = item_file and item_file == project_file
+        same_school = not item_school or item_school == project_school
+        same_class = not item_class or item_class == project_class
+
+        if (same_name or same_file) and same_school and same_class:
+            candidates.append(project)
+
+    if len(candidates) == 1:
+        return candidates[0]
+
+    return None
+
+def save_selected_projects(project_ids):
+    """Salva i progetti finalisti a partire dai loro id."""
+    project_map = get_project_map()
+    selected_projects = []
+    seen = set()
+
+    for project_id in project_ids:
+        if project_id in seen or project_id not in project_map:
+            continue
+        seen.add(project_id)
+        selected_projects.append(project_map[project_id])
+
+    with open(SELECTED_PROJECTS_FILE, 'w') as f:
+        json.dump(selected_projects, f, indent=2, ensure_ascii=False)
+
+    return selected_projects
+
+def load_selected_projects(default_count=10):
+    """Carica i progetti finalisti e filtra eventuali elementi non più validi."""
+    try:
+        with open(SELECTED_PROJECTS_FILE, 'r') as f:
+            raw_selected = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return select_random_projects(default_count)
+
+    if not isinstance(raw_selected, list):
+        return select_random_projects(default_count)
+
+    all_projects = get_all_projects()
+    project_map = {project['id']: project for project in all_projects}
+    selected_ids = []
+
+    for item in raw_selected:
+        resolved_project = resolve_selected_project(item, all_projects, project_map)
+        project_id = resolved_project['id'] if resolved_project else None
+
+        if project_id and project_id in project_map and project_id not in selected_ids:
+            selected_ids.append(project_id)
+
+    if not selected_ids:
+        return []
+
+    selected_projects = [project_map[project_id] for project_id in selected_ids]
+
+    # Mantiene il file coerente con i dati correnti dei progetti.
+    with open(SELECTED_PROJECTS_FILE, 'w') as f:
+        json.dump(selected_projects, f, indent=2, ensure_ascii=False)
+
+    return selected_projects
+
+def is_admin_user(username):
+    """Verifica se l'utente indicato è amministratore."""
+    if not username:
+        return False
+
+    try:
+        with open(USERS_FILE, 'r') as f:
+            users = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return False
+
+    return bool(users.get(username, {}).get('is_admin', False))
+
 class TwineLibraryHandler(http.server.SimpleHTTPRequestHandler):
     """Handler personalizzato per il server della biblioteca Twine"""
     
@@ -513,19 +651,17 @@ class TwineLibraryHandler(http.server.SimpleHTTPRequestHandler):
 
         # Gestisci la route /stats.html o /admin/stats.html per la pagina delle statistiche
         if path == '/stats.html' or path == '/admin/stats.html':
-            if not self.authenticate():
-                self.send_auth_required()
-                return
-                
             try:
-                with open('stats.html', 'rb') as f:
+                stats_file = 'admin/stats.html' if path == '/admin/stats.html' else 'stats.html'
+                with open(stats_file, 'rb') as f:
                     self.send_response(200)
-                    self.send_header('Content-type', 'text/html')
+                    self.send_header('Content-type', 'text/html; charset=utf-8')
+                    self.send_header('Access-Control-Allow-Origin', '*')
                     self.end_headers()
                     self.wfile.write(f.read())
                 return
             except Exception as e:
-                print(f"Errore nel servire stats.html: {e}")
+                print(f"Errore nel servire {path}: {e}")
                 self.send_error(500, str(e))
                 return
 
@@ -544,6 +680,18 @@ class TwineLibraryHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-type', 'application/json')
             self.end_headers()
             self.wfile.write(json.dumps(stats).encode())
+            return
+
+        if path == '/api/selected-projects':
+            selected_projects = load_selected_projects()
+            self.send_response(200)
+            self.send_header('Content-type', 'application/json')
+            self.end_headers()
+            self.wfile.write(json.dumps({
+                'success': True,
+                'projects': selected_projects,
+                'count': len(selected_projects)
+            }, ensure_ascii=False).encode('utf-8'))
             return
             
         # Gestisci la route /api/vote per il nuovo sistema di voto
@@ -831,6 +979,56 @@ class TwineLibraryHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_header('Content-type', 'application/json')
                 self.end_headers()
                 self.wfile.write(json.dumps({'success': False, 'message': f'Errore: {str(e)}'}).encode())
+                return
+
+        if self.path == '/api/selected-projects':
+            content_length = int(self.headers.get('Content-Length', 0))
+            post_data = self.rfile.read(content_length)
+
+            try:
+                data = json.loads(post_data.decode('utf-8'))
+                username = data.get('username')
+                project_ids = data.get('project_ids', [])
+
+                if not is_admin_user(username):
+                    self.send_response(403)
+                    self.send_header('Content-type', 'application/json')
+                    self.end_headers()
+                    self.wfile.write(json.dumps({
+                        'success': False,
+                        'message': 'Operazione consentita solo agli amministratori'
+                    }).encode('utf-8'))
+                    return
+
+                if not isinstance(project_ids, list):
+                    self.send_response(400)
+                    self.send_header('Content-type', 'application/json')
+                    self.end_headers()
+                    self.wfile.write(json.dumps({
+                        'success': False,
+                        'message': 'Formato project_ids non valido'
+                    }).encode('utf-8'))
+                    return
+
+                selected_projects = save_selected_projects(project_ids)
+
+                self.send_response(200)
+                self.send_header('Content-type', 'application/json')
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    'success': True,
+                    'projects': selected_projects,
+                    'count': len(selected_projects)
+                }, ensure_ascii=False).encode('utf-8'))
+                return
+            except Exception as e:
+                self.send_response(500)
+                self.send_header('Content-type', 'application/json')
+                self.end_headers()
+                self.wfile.write(json.dumps({
+                    'success': False,
+                    'message': f'Errore: {str(e)}'
+                }).encode('utf-8'))
                 return
         
         # Gestisci le richieste POST per il vecchio endpoint (retrocompatibilità)

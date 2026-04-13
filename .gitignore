@@ -1,12 +1,29 @@
-# File di database da non sovrascrivere durante il deploy
-/server/votes.json
+# Python cache
+__pycache__/
+*.py[cod]
 
-# Altri file che potrebbero contenere dati utente
-/server/sessions.json
-/server/likes.json
+# Virtualenv
+venv/
 
-# File temporanei del sistema
+# OS / editor junk
 .DS_Store
-node_modules/
+
+# Environment / deps
 .env
-venv
+node_modules/
+
+# Runtime data and sensitive local state
+/server/database/*.db
+/server/database/*.sqlite*
+/server/users.json
+/server/votes.json
+/server/likes.json
+/server/likes.csv
+/server/likes_history.csv
+/server/likes copy.json
+/server/sessions.json
+/server/project_covers.json
+/images/avatars/
+
+# Local export archives
+/storiedefinitive*.zip

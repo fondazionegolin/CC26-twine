@@ -83,6 +83,13 @@ Per eseguire l'applicazione è necessario Python 3.6 o superiore.
    ```
 3. Accedi all'applicazione tramite browser all'indirizzo: `http://localhost:8000`
 
+## Utente Admin Bootstrap
+
+Al primo avvio, se `server/users.json` non esiste, viene creato un utente `admin`.
+
+- Se imposti la variabile d'ambiente `TWINE_ADMIN_PASSWORD`, il bootstrap userà quella password.
+- Altrimenti il server genera una password casuale e la stampa nel log di avvio.
+
 ## Note per lo Sviluppo
 
 - L'applicazione è progettata per essere responsive e funzionare bene su dispositivi mobili

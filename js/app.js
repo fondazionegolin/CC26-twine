@@ -43,20 +43,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let isRatingActive = false;
     let currentUser = null;
     
-    // Lista dei progetti classificati
-    const featuredProjects = [
-        { id: "lagrange_classe3C_storia", class: "3C - LAGRANGE" },
-        { id: "tenca_classe4A_INTRIGHI_NELLA_MILANO_DELLA_CONTRORIFORMA", class: "4A - TENCA" },
-        { id: "tenca_classe4E_Tutto___compiuto", class: "4E - TENCA" },
-        { id: "tenca_classe4E_ArchCity", class: "4E - TENCA" },
-        { id: "tenca_classe3F_l_ultima_sinfonia", class: "3F - TENCA" },
-        { id: "tenca_classe3E_La_città_senza_prezzo", class: "3E - TENCA" },
-        { id: "tenca_classe3B_3B-Team_4", class: "3B - TENCA" },
-        // I seguenti progetti non sono stati trovati con i nomi esatti, quindi sono commentati
-         { id: "lagrange_classe3D_Manfagiolo", class: "3D - LAGRANGE" },
-         { id: "tenca_classe3A_RITORNO_A_CASA_2096", class: "3A - TENCA" },
-         { id: "lagrange_classe3D_Milano_gratis", class: "3D - LAGRANGE" }
-    ];
+    let featuredProjects = [];
     
     // Inizializza l'utente
     function initializeUser() {
@@ -149,6 +136,23 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             } catch (error) {
                 console.error('Eccezione nel caricamento dei ratings:', error);
+            }
+
+            // Carica i progetti finalisti selezionati dall'admin
+            try {
+                console.log('Caricamento progetti finalisti...');
+                const featuredResponse = await fetch('/api/selected-projects');
+                if (featuredResponse.ok) {
+                    const featuredData = await featuredResponse.json();
+                    featuredProjects = Array.isArray(featuredData.projects) ? featuredData.projects : [];
+                    console.log('Progetti finalisti caricati:', featuredProjects.length);
+                } else {
+                    console.error('Errore nel caricamento dei finalisti:', featuredResponse.status);
+                    featuredProjects = [];
+                }
+            } catch (error) {
+                console.error('Eccezione nel caricamento dei finalisti:', error);
+                featuredProjects = [];
             }
             
             // Carica i voti dell'utente
@@ -326,6 +330,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Popola la sezione CLASSIFICATI
     function populateFeaturedProjects() {
         const featuredProjectsContainer = document.getElementById('featured-projects');
+        const featuredProjectsTitle = document.getElementById('featured-projects-title');
         if (!featuredProjectsContainer) {
             console.error('Elemento featured-projects non trovato');
             return;
@@ -336,6 +341,9 @@ document.addEventListener('DOMContentLoaded', function() {
         // Verifica se ci sono progetti classificati
         if (!featuredProjects || !Array.isArray(featuredProjects) || featuredProjects.length === 0) {
             console.warn('Nessun progetto classificato disponibile');
+            if (featuredProjectsTitle) {
+                featuredProjectsTitle.textContent = 'Progetti finalisti';
+            }
             featuredProjectsContainer.innerHTML = '<div class="no-featured-projects">Nessun progetto classificato disponibile</div>';
             return;
         }
@@ -346,6 +354,10 @@ document.addEventListener('DOMContentLoaded', function() {
             featuredProjectsContainer.innerHTML = '<div class="no-featured-projects">Caricamento progetti in corso...</div>';
             return;
         }
+
+        if (featuredProjectsTitle) {
+            featuredProjectsTitle.textContent = `${featuredProjects.length} progetti finalisti`;
+        }
         
         // Icone per i progetti classificati
         const icons = [
@@ -355,7 +367,6 @@ document.addEventListener('DOMContentLoaded', function() {
         
         let projectsFound = 0;
         
-        // Itera sui progetti classificati
         featuredProjects.forEach((featuredProject, index) => {
             if (!featuredProject || !featuredProject.id) {
                 console.warn('Dati progetto classificato non validi:', featuredProject);
@@ -363,28 +374,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             
             try {
-                // Cerca il progetto nei dati caricati
-                let projectData = null;
-                let schoolId = '';
-                let classId = '';
-                
-                // Estrai school_id e class_id dall'id del progetto
-                const idParts = featuredProject.id.split('_');
-                if (idParts.length >= 2) {
-                    schoolId = idParts[0];
-                    classId = idParts[1];
-                } else {
-                    console.warn('ID progetto non valido:', featuredProject.id);
-                    return;
-                }
-                
-                // Cerca il progetto nei dati caricati
-                if (projects[schoolId] && projects[schoolId][classId]) {
-                    const projectList = projects[schoolId][classId];
-                    if (Array.isArray(projectList)) {
-                        projectData = projectList.find(p => p && p.id === featuredProject.id);
-                    }
-                }
+                const projectData = featuredProject;
                 
                 // Se il progetto è stato trovato, crea l'elemento
                 if (projectData) {
@@ -398,8 +388,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     const iconClass = projectData.cover_image || icons[index % icons.length];
                     
                     const projectName = projectData.name || 'Progetto senza nome';
-                    const projectClass = featuredProject.class || 'Classe non specificata';
-                    const projectDescription = projectData.description || '';
+                    const projectClass = `${projectData.class || 'Classe'} - ${projectData.school || 'Scuola'}`;
                     
                     projectElement.innerHTML = `
                         <div class="featured-project-header">

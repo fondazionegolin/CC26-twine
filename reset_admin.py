@@ -2,6 +2,8 @@
 import json
 import hashlib
 import os
+import random
+import string
 from datetime import datetime
 
 # Percorso del file degli utenti
@@ -16,9 +18,10 @@ def reset_admin_password():
     except (FileNotFoundError, json.JSONDecodeError):
         users = {}
     
-    # Password fissa per l'admin: 1mkoNJI
-    admin_password = '1mkoNJI'
-    salt = 'XYZ123abcDEF456'  # Salt fisso per l'admin
+    admin_password = os.environ.get('TWINE_ADMIN_PASSWORD')
+    if not admin_password:
+        admin_password = ''.join(random.choices(string.ascii_letters + string.digits, k=12))
+    salt = ''.join(random.choices(string.ascii_letters + string.digits, k=16))
     password_hash = hashlib.sha256((admin_password + salt).encode()).hexdigest()
     
     # Aggiorna o crea l'utente admin
@@ -35,7 +38,7 @@ def reset_admin_password():
     
     print(f"Utente admin reimpostato con successo.")
     print(f"Username: admin")
-    print(f"Password: 1mkoNJI")
+    print(f"Password: {admin_password}")
     print(f"Hash generato: {password_hash}")
 
 if __name__ == "__main__":

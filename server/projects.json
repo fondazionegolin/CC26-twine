@@ -1,399 +1,327 @@
 {
-  "tenca": {
-    "classe4A": [
+  "Tenca": {
+    "3E": [
       {
-        "id": "tenca_classe4A_50_sfumature_di_Milano",
-        "name": "50 sfumature di Milano",
-        "description": "50 sfumature di Milano",
-        "file": "progetti/tenca/classe4A/50 sfumature di Milano.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": "fa-building"
-      },
-      {
-        "id": "tenca_classe4A_Camilla__Oltre_il_Tempo_",
-        "name": "Camilla: Oltre il Tempo!",
-        "description": "Camilla: Oltre il Tempo!",
-        "file": "progetti/tenca/classe4A/Camilla_ Oltre il Tempo_.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": "fa-clock"
-      },
-      {
-        "id": "tenca_classe4A_INTRIGHI_NELLA_MILANO_DELLA_CONTRORIFORMA",
-        "name": "INTRIGHI NELLA MILANO DELLA CONTRORIFORMA",
-        "description": "INTRIGHI NELLA MILANO DELLA CONTRORIFORMA",
-        "file": "progetti/tenca/classe4A/INTRIGHI NELLA MILANO DELLA CONTRORIFORMA.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": "fa-landmark"
-      },
-      {
-        "id": "tenca_classe4A_Il_conflitto_degli_Abissi",
-        "name": "Il conflitto degli Abissi",
-        "description": "Il conflitto degli Abissi",
-        "file": "progetti/tenca/classe4A/Il conflitto degli Abissi.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": "fa-water"
-      },
-      {
-        "id": "tenca_classe4A_La_storia_di_Elisabetta",
-        "name": "La storia di Elisabetta",
-        "description": "La storia di Elisabetta",
-        "file": "progetti/tenca/classe4A/La storia di Elisabetta.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": "fa-female"
-      }
-    ],
-    "classe3A": [
-      {
-        "id": "tenca_classe3A_Fiona",
-        "name": "3'A T2 \"Fiona\"",
-        "description": "3'A T2 \"Fiona\"",
-        "file": "progetti/tenca/classe3A/Fiona.html",
+        "id": "Tenca_3E___L_errore_del_principiante__T5_",
+        "name": "''L'errore del principiante'' 3E TEAM 5",
+        "description": "''L'errore del principiante'' 3E TEAM 5",
+        "file": "progetti/Tenca/3E/__L_errore del principiante__T5 .html",
         "authors": [],
         "tags": [],
         "cover_image": ""
       },
       {
-        "id": "tenca_classe3A_3A__Un_amore_proibito_",
-        "name": "3A \"Un amore proibito\"",
-        "description": "3A \"Un amore proibito\"",
-        "file": "progetti/tenca/classe3A/3A _Un amore proibito_.html",
+        "id": "Tenca_3E_DUE_CUORI_E_UN_SOLO_SANGUE_-_T1",
+        "name": "DUE CUORI E UN SOLO SANGUE - T1 3E",
+        "description": "DUE CUORI E UN SOLO SANGUE - T1 3E",
+        "file": "progetti/Tenca/3E/DUE CUORI E UN SOLO SANGUE - T1.html",
         "authors": [],
         "tags": [],
         "cover_image": ""
       },
       {
-        "id": "tenca_classe3A_3_A_T2__Fiona_",
-        "name": "Fiona",
-        "description": "Fiona",
-        "file": "progetti/tenca/classe3A/3_A T2 _Fiona_.html",
+        "id": "Tenca_3E_Eredit__di_sangue_T3",
+        "name": "Eredità di sangue t3 3e",
+        "description": "Eredità di sangue t3 3e",
+        "file": "progetti/Tenca/3E/Eredit_ di sangue T3.html",
         "authors": [],
         "tags": [],
         "cover_image": ""
       },
       {
-        "id": "tenca_classe3A_La_distanza_tra_due_s_",
-        "name": "La distanza tra due sé",
-        "description": "La distanza tra due sé",
-        "file": "progetti/tenca/classe3A/La distanza tra due s_.html",
+        "id": "Tenca_3E_Ogni_corsa_cambia_il_destino_T2",
+        "name": "Ogni corsa cambia il destino - 3E team2",
+        "description": "Ogni corsa cambia il destino - 3E team2",
+        "file": "progetti/Tenca/3E/Ogni corsa cambia il destino_T2.html",
         "authors": [],
         "tags": [],
         "cover_image": ""
       },
       {
-        "id": "tenca_classe3A_New_era",
-        "name": "New era",
-        "description": "New era",
-        "file": "progetti/tenca/classe3A/New era.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": ""
-      },
-      {
-        "id": "tenca_classe3A_RITORNO_A_CASA_2096",
-        "name": "RITORNO A CASA 2096",
-        "description": "RITORNO A CASA 2096",
-        "file": "progetti/tenca/classe3A/RITORNO A CASA 2096.html",
+        "id": "Tenca_3E_Ombre_sulla_libert_T4",
+        "name": "Ombre sulla libertà 3E team 4",
+        "description": "Ombre sulla libertà 3E team 4",
+        "file": "progetti/Tenca/3E/Ombre sulla libert_T4.html",
         "authors": [],
         "tags": [],
         "cover_image": ""
       }
     ],
-    "classe3F": [
+    "3B": [
       {
-        "id": "tenca_classe3F_Differenze_linguistiche",
-        "name": "Differenze linguistiche",
-        "description": "Differenze linguistiche",
-        "file": "progetti/tenca/classe3F/Differenze linguistiche.html",
+        "id": "Tenca_3B_Duomo_T2",
+        "name": "Duomo 3B Tenca_team2",
+        "description": "Duomo 3B Tenca_team2",
+        "file": "progetti/Tenca/3B/Duomo_T2.html",
         "authors": [],
         "tags": [],
         "cover_image": ""
       },
       {
-        "id": "tenca_classe3F_Nova_Vita",
-        "name": "Nova Vita",
-        "description": "Nova Vita",
-        "file": "progetti/tenca/classe3F/Nova Vita.html",
+        "id": "Tenca_3B_I_Promessi_Opposti___Tra_fiori_e_spine_T4",
+        "name": "I Promessi Opposti: \"Tra fiori e spine\" 3b_tenca_team4",
+        "description": "I Promessi Opposti: \"Tra fiori e spine\" 3b_tenca_team4",
+        "file": "progetti/Tenca/3B/I Promessi Opposti_ _Tra fiori e spine_T4.html",
         "authors": [],
         "tags": [],
         "cover_image": ""
       },
       {
-        "id": "tenca_classe3F_Sotto_il_Sole_di_Milano",
-        "name": "Sotto il Sole di Milano",
-        "description": "Sotto il Sole di Milano",
-        "file": "progetti/tenca/classe3F/Sotto il Sole di Milano.html",
+        "id": "Tenca_3B_LA_BOTTEGA_DEI_DEBITI_T1",
+        "name": "LA BOTTEGA DEI DEBITI",
+        "description": "LA BOTTEGA DEI DEBITI",
+        "file": "progetti/Tenca/3B/LA BOTTEGA DEI DEBITI_T1.html",
         "authors": [],
         "tags": [],
         "cover_image": ""
       },
       {
-        "id": "tenca_classe3F_The_Night_City",
-        "name": "The Night City",
-        "description": "The Night City",
-        "file": "progetti/tenca/classe3F/The Night City.html",
+        "id": "Tenca_3B_Viaggio_tra_le_lancette_T3",
+        "name": "Viaggio tra le lancette - Tenca 3B team £",
+        "description": "Viaggio tra le lancette - Tenca 3B team £",
+        "file": "progetti/Tenca/3B/Viaggio tra le lancette_T3.html",
         "authors": [],
         "tags": [],
         "cover_image": ""
       },
       {
-        "id": "tenca_classe3F_l_ultima_sinfonia",
-        "name": "l'ultima sinfonia",
-        "description": "l'ultima sinfonia",
-        "file": "progetti/tenca/classe3F/l_ultima sinfonia.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": ""
-      }
-    ],
-    "classe4E": [
-      {
-        "id": "tenca_classe4E_ArchCity",
-        "name": "ArchCity",
-        "description": "ArchCity",
-        "file": "progetti/tenca/classe4E/ArchCity.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": "fa-archway"
-      },
-      {
-        "id": "tenca_classe4E_La_ribellione_interna",
-        "name": "La ribellione interna",
-        "description": "La ribellione interna",
-        "file": "progetti/tenca/classe4E/La ribellione interna.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": "fa-fist-raised"
-      },
-      {
-        "id": "tenca_classe4E_OLTRE_IL_CONFINE_ROSA",
-        "name": "OLTRE IL CONFINE ROSA",
-        "description": "OLTRE IL CONFINE ROSA",
-        "file": "progetti/tenca/classe4E/OLTRE IL CONFINE ROSA.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": "fa-map-signs"
-      },
-      {
-        "id": "tenca_classe4E_Tutto___compiuto",
-        "name": "Tutto è compiuto",
-        "description": "Tutto è compiuto",
-        "file": "progetti/tenca/classe4E/Tutto _ compiuto.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": "fa-check-circle"
-      },
-      {
-        "id": "tenca_classe4E_Una_normale_Domenica_di_Conquista",
-        "name": "Una normale Domenica di Conquista",
-        "description": "Una normale Domenica di Conquista",
-        "file": "progetti/tenca/classe4E/Una normale Domenica di Conquista.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": "fa-flag"
-      }
-    ],
-    "classe3E": [
-      {
-        "id": "tenca_classe3E_Binari_fantasma",
-        "name": "Binari fantasma",
-        "description": "Binari fantasma",
-        "file": "progetti/tenca/classe3E/Binari fantasma.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": ""
-      },
-      {
-        "id": "tenca_classe3E_DEGRADACION",
-        "name": "DEGRADACION",
-        "description": "DEGRADACION",
-        "file": "progetti/tenca/classe3E/DEGRADACION.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": ""
-      },
-      {
-        "id": "tenca_classe3E_La_città_senza_prezzo",
-        "name": "La città senza prezzo",
-        "description": "La città senza prezzo",
-        "file": "progetti/tenca/classe3E/La città senza prezzo.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": ""
-      },
-      {
-        "id": "tenca_classe3E_Milano_al_femminile",
-        "name": "Milano al femminile",
-        "description": "Milano al femminile",
-        "file": "progetti/tenca/classe3E/Milano al femminile.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": ""
-      },
-      {
-        "id": "tenca_classe3E_milano_vuota",
-        "name": "milano vuota",
-        "description": "milano vuota",
-        "file": "progetti/tenca/classe3E/milano vuota.html",
-        "authors": [],
-        "tags": [],
-        "cover_image": ""
-      },
-      {
-        "id": "tenca_classe3E_se_Milano_non_fosse_la_città_della_moda",
-        "name": "se Milano non fosse la città della moda",
-        "description": "se Milano non fosse la città della moda",
-        "file": "progetti/tenca/classe3E/se Milano non fosse la città della moda.html",
+        "id": "Tenca_3B_l_eredita_del_silenzio_T5",
+        "name": "l'eredità del silenzio team 5 tenca 3B",
+        "description": "l'eredità del silenzio team 5 tenca 3B",
+        "file": "progetti/Tenca/3B/l_eredita_del_silenzio_T5.html",
         "authors": [],
         "tags": [],
         "cover_image": ""
       }
     ],
-    "classe3B": [
+    "3F": [
       {
-        "id": "tenca_classe3B_3_B_team_1",
-        "name": "3 B team 1",
-        "description": "3 B team 1",
-        "file": "progetti/tenca/classe3B/3 B team 1.html",
+        "id": "Tenca_3F_Frammenti_del_Sud_T4",
+        "name": "3'F - Team 4 - Frammenti del Sud",
+        "description": "3'F - Team 4 - Frammenti del Sud",
+        "file": "progetti/Tenca/3F/Frammenti del Sud_T4.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-compass"
+        "cover_image": ""
       },
       {
-        "id": "tenca_classe3B_3B-Team_4",
-        "name": "3B-Team 4",
-        "description": "3B-Team 4",
-        "file": "progetti/tenca/classe3B/3B-Team 4.html",
+        "id": "Tenca_3F_Il_Vero_Erede_T1",
+        "name": "Il Vero Erede 3f t1",
+        "description": "Il Vero Erede 3f t1",
+        "file": "progetti/Tenca/3F/Il Vero Erede_T1.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-users"
+        "cover_image": ""
       },
       {
-        "id": "tenca_classe3B_3b_team_3",
-        "name": "3b team 3",
-        "description": "3b team 3",
-        "file": "progetti/tenca/classe3B/3b team 3.html",
+        "id": "Tenca_3F__L_eredit__oscura_T3",
+        "name": "L'eredità oscura - 3f gruppo 3",
+        "description": "L'eredità oscura - 3f gruppo 3",
+        "file": "progetti/Tenca/3F/_L_eredit_ oscura_T3.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-user-friends"
+        "cover_image": ""
       },
       {
-        "id": "tenca_classe3B_B3_-_GRUPPO_5",
-        "name": "B3 - GRUPPO 5",
-        "description": "B3 - GRUPPO 5",
-        "file": "progetti/tenca/classe3B/B3 - GRUPPO 5.html",
+        "id": "Tenca_3F_La_scalata_dei_tre_mond_T2",
+        "name": "La scalata dei tre mondi - 3F Team 2",
+        "description": "La scalata dei tre mondi - 3F Team 2",
+        "file": "progetti/Tenca/3F/La scalata dei tre mond_T2.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-user-astronaut"
+        "cover_image": ""
       },
       {
-        "id": "tenca_classe3B_team2_3b",
-        "name": "team2 3b",
-        "description": "team2 3b",
-        "file": "progetti/tenca/classe3B/team2 3b.html",
+        "id": "Tenca_3F_The_Patron_s_Secret_T5",
+        "name": "The Patron's Secret 3F-T5",
+        "description": "The Patron's Secret 3F-T5",
+        "file": "progetti/Tenca/3F/The Patron_s Secret_T5.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-people-carry"
+        "cover_image": ""
       }
     ]
   },
-  "lagrange": {
-    "classe3C": [
+  "Lagrange": {
+    "3B": [
       {
-        "id": "lagrange_classe3C_Frammenti_del_futuro__Riflessi_del_passato",
-        "name": "Frammenti del futuro, Riflessi del passato",
-        "description": "Frammenti del futuro, Riflessi del passato",
-        "file": "progetti/lagrange/classe3C/Frammenti del futuro_ Riflessi del passato.html",
+        "id": "Lagrange_3B_Le_pantofole_di_Jeff_T05.",
+        "name": "3B - T5 - Le pantofole di Jeff.",
+        "description": "3B - T5 - Le pantofole di Jeff.",
+        "file": "progetti/Lagrange/3B/Le pantofole di Jeff_T05..html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-dragon"
+        "cover_image": ""
       },
       {
-        "id": "lagrange_classe3C_storia",
-        "name": "Il salvataggio di Milano",
-        "description": "Il salvataggio di Milano",
-        "file": "progetti/lagrange/classe3C/storia.html",
+        "id": "Lagrange_3B_La_lotta_per_il_monopolio_T01",
+        "name": "3B T1 La lotta per il monopolio",
+        "description": "3B T1 La lotta per il monopolio",
+        "file": "progetti/Lagrange/3B/La lotta per il monopolio_T01.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-book-open"
+        "cover_image": ""
       },
       {
-        "id": "lagrange_classe3C_Storia_TEAM2",
-        "name": "Storia TEAM2",
-        "description": "Storia TEAM2",
-        "file": "progetti/lagrange/classe3C/Storia TEAM2.html",
+        "id": "Lagrange_3B_La_cura_per_il_male_T04",
+        "name": "La cura per il male (3B-T4)",
+        "description": "La cura per il male (3B-T4)",
+        "file": "progetti/Lagrange/3B/La cura per il male_T04.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-mask"
+        "cover_image": ""
       },
       {
-        "id": "lagrange_classe3C_Storia_team_1_(1)",
-        "name": "Storia team 1",
-        "description": "Storia team 1",
-        "file": "progetti/lagrange/classe3C/Storia team 1 (1).html",
+        "id": "Lagrange_3B_La_rinascita_del_commerciante_milanese_T02",
+        "name": "La rinascita del commerciante milanese  - 3b t2",
+        "description": "La rinascita del commerciante milanese  - 3b t2",
+        "file": "progetti/Lagrange/3B/La rinascita del commerciante milanese_T02.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-rocket"
+        "cover_image": ""
       },
       {
-        "id": "lagrange_classe3C_The_Glitch_(2)",
-        "name": "The Glitch",
-        "description": "The Glitch",
-        "file": "progetti/lagrange/classe3C/The Glitch (2).html",
+        "id": "Lagrange_3B_lo_spacciatore_T03",
+        "name": "T3 3Binf",
+        "description": "T3 3Binf",
+        "file": "progetti/Lagrange/3B/lo spacciatore_T03.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-laptop-code"
+        "cover_image": ""
       }
     ],
-    "classe3D": [
+    "3A": [
       {
-        "id": "lagrange_classe3D_Eredi_del_destino",
-        "name": "Eredi del destino",
-        "description": "Eredi del destino",
-        "file": "progetti/lagrange/classe3D/Eredi_del_destino.html",
+        "id": "Lagrange_3A_Il_Caso_dei_Castiglioni__T02_",
+        "name": "Il Caso dei Castiglioni (T02)",
+        "description": "Il Caso dei Castiglioni (T02)",
+        "file": "progetti/Lagrange/3A/Il Caso dei Castiglioni _T02_.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-crown"
+        "cover_image": ""
       },
       {
-        "id": "lagrange_classe3D_Milano_gratis",
-        "name": "MILANO GRATIS",
-        "description": "MILANO GRATIS",
-        "file": "progetti/lagrange/classe3D/Milano_gratis.html",
+        "id": "Lagrange_3A_L_Artista_e_il_Mecenate__T01_",
+        "name": "L'Artista e il Mecenate (T01)",
+        "description": "L'Artista e il Mecenate (T01)",
+        "file": "progetti/Lagrange/3A/L_Artista e il Mecenate _T01_.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-city"
+        "cover_image": ""
       },
       {
-        "id": "lagrange_classe3D_Manfagiolo",
-        "name": "Manfagiolo",
-        "description": "Manfagiolo",
-        "file": "progetti/lagrange/classe3D/Manfagiolo.html",
+        "id": "Lagrange_3A_La_Citt__di_Fuori__T05_",
+        "name": "La Città di Fuori (T05)",
+        "description": "La Città di Fuori (T05)",
+        "file": "progetti/Lagrange/3A/La Citt_ di Fuori _T05_.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-hiking"
+        "cover_image": ""
       },
       {
-        "id": "lagrange_classe3D_caldera",
-        "name": "caldera",
-        "description": "caldera",
-        "file": "progetti/lagrange/classe3D/caldera.html",
+        "id": "Lagrange_3A_Milano_Sprint__T04_",
+        "name": "Milano Sprint (T04)",
+        "description": "Milano Sprint (T04)",
+        "file": "progetti/Lagrange/3A/Milano Sprint _T04_.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-mountain"
+        "cover_image": ""
       },
       {
-        "id": "lagrange_classe3D_st1",
-        "name": "st1",
-        "description": "st1",
-        "file": "progetti/lagrange/classe3D/st1.html",
+        "id": "Lagrange_3A_Opera_di_Sangue__T03_",
+        "name": "Opera di Sangue (T03)",
+        "description": "Opera di Sangue (T03)",
+        "file": "progetti/Lagrange/3A/Opera di Sangue _T03_.html",
         "authors": [],
         "tags": [],
-        "cover_image": "fa-question-circle"
+        "cover_image": ""
+      }
+    ]
+  },
+  "Torricelli": {
+    "3AINFO": [
+      {
+        "id": "Torricelli_3AINFO_Il_cuore_che_dovevo_rubare_T2",
+        "name": "Il cuore che dovevo rubare",
+        "description": "Il cuore che dovevo rubare",
+        "file": "progetti/Torricelli/3AINFO/Il cuore che dovevo rubare_T2.html",
+        "authors": [],
+        "tags": [],
+        "cover_image": ""
+      },
+      {
+        "id": "Torricelli_3AINFO_TEAM3",
+        "name": "TEAM3",
+        "description": "TEAM3",
+        "file": "progetti/Torricelli/3AINFO/TEAM3.html",
+        "authors": [],
+        "tags": [],
+        "cover_image": ""
+      },
+      {
+        "id": "Torricelli_3AINFO_The_Curse_of_The_Time_T1",
+        "name": "The Curse of The Time",
+        "description": "The Curse of The Time",
+        "file": "progetti/Torricelli/3AINFO/The Curse of The Time_T1.html",
+        "authors": [],
+        "tags": [],
+        "cover_image": ""
+      },
+      {
+        "id": "Torricelli_3AINFO_il_prezzo_delle_scelte_T4",
+        "name": "il prezzo delle scelte",
+        "description": "il prezzo delle scelte",
+        "file": "progetti/Torricelli/3AINFO/il prezzo delle scelte_T4.html",
+        "authors": [],
+        "tags": [],
+        "cover_image": ""
+      }
+    ],
+    "3BLSA": [
+      {
+        "id": "Torricelli_3BLSA_FATTI_l_uno_per_l_altra_-_T4",
+        "name": "FATTI l'uno per l'altra - T4",
+        "description": "FATTI l'uno per l'altra - T4",
+        "file": "progetti/Torricelli/3BLSA/FATTI l_uno per l_altra - T4.html",
+        "authors": [],
+        "tags": [],
+        "cover_image": ""
+      },
+      {
+        "id": "Torricelli_3BLSA_IL_BARDO_CHE_SALV__MILANO_-_T2",
+        "name": "IL BARDO CHE SALVÓ MILANO - T2 3blsa",
+        "description": "IL BARDO CHE SALVÓ MILANO - T2 3blsa",
+        "file": "progetti/Torricelli/3BLSA/IL BARDO CHE SALV_ MILANO - T2.html",
+        "authors": [],
+        "tags": [],
+        "cover_image": ""
+      },
+      {
+        "id": "Torricelli_3BLSA_L_ultimo_donatore_T3",
+        "name": "L'ultimo donatore T3",
+        "description": "L'ultimo donatore T3",
+        "file": "progetti/Torricelli/3BLSA/L_ultimo donatore T3.html",
+        "authors": [],
+        "tags": [],
+        "cover_image": ""
+      },
+      {
+        "id": "Torricelli_3BLSA_Scelta_a_doppio_taglio_T1",
+        "name": "Scelta a doppio taglio T1 - 3blsa",
+        "description": "Scelta a doppio taglio T1 - 3blsa",
+        "file": "progetti/Torricelli/3BLSA/Scelta a doppio taglio T1.html",
+        "authors": [],
+        "tags": [],
+        "cover_image": ""
+      },
+      {
+        "id": "Torricelli_3BLSA_The_Prior_T5",
+        "name": "T5- The Prior",
+        "description": "T5- The Prior",
+        "file": "progetti/Torricelli/3BLSA/The Prior_T5.html",
+        "authors": [],
+        "tags": [],
+        "cover_image": ""
       }
     ]
   }
